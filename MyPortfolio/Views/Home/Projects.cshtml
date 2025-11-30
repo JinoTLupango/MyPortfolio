@@ -1,0 +1,23 @@
+﻿@model List<MyPortfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<h2 class="fw-bold text-primary mb-4">My Projects</h2>
+
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card project-card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-primary fw-bold">@p.Title</h4>
+                    <p>@p.Description</p>
+                    <p><strong>Role:</strong> @p.Role</p>
+                    <p><strong>Tech:</strong> @p.Technologies</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

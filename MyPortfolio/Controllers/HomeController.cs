@@ -1,32 +1,46 @@
-using System.Diagnostics;
+//using JinoPortfolio.Models;
 using Microsoft.AspNetCore.Mvc;
 using MyPortfolio.Models;
+using System.Collections.Generic;
+//using System.Web.Mvc;
 
-namespace MyPortfolio.Controllers
+namespace JinoPortfolio.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
-
-        public IActionResult Index()
+        public ActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        public ActionResult About()
         {
             return View();
         }
+        //public ActionResult Project()
+        //{
+        //    return View();
+        //}
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public ActionResult Projects()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            List<Project> projects = new List<Project>()
+            {
+                new Project()
+                {
+                    Title = "FaithConnect",
+                    Description = "Enhancing faith community engagement using intelligent recommender system.",
+                    Role = "Tester & Programmer",
+                    Technologies = "C#, ASP.NET MVC, Selenium"
+                }
+            };
+
+            return View(projects);
+        }
+
+        public ActionResult Contact()
+        {
+            return View();
         }
     }
 }
